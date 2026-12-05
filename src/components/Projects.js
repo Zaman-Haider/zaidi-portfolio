@@ -176,12 +176,43 @@ const allProjects = [
     flip: "flip-right",
     category: "wordpress"
   },
+  {
+    id: 17,
+    name: "NDURE",
+    imageSrc: null,
+    href: "https://www.ndure.com/",
+    used: "Shopify, Liquid, Theme Development, Store Setup",
+    description: "Complete Shopify store build for NDURE, a Pakistani footwear brand (men, women & kids shoes). Full store setup, theme build and launch.",
+    flip: "flip-left",
+    category: "shopify"
+  },
+  {
+    id: 18,
+    name: "Fashion Nova",
+    imageSrc: null,
+    href: "https://www.fashionnova.com/",
+    used: "Shopify, Hydrogen/Oxygen, Theme Customization",
+    description: "Theme customization work on Fashion Nova's Shopify storefront (headless Shopify / Hydrogen setup): layout and theme-level changes.",
+    flip: "flip-right",
+    category: "shopify"
+  },
+  {
+    id: 19,
+    name: "Kith",
+    imageSrc: null,
+    href: "https://kith.com/",
+    used: "Shopify, Liquid, Theme Customization",
+    description: "Theme customization work on Kith's Shopify storefront: theme-level layout and styling changes for the fashion/lifestyle brand's online store.",
+    flip: "flip-left",
+    category: "shopify"
+  },
 ];
 
 // Projects ko categories mein divide karna
 const aiProjects = allProjects.filter(p => p.category === "ai");
 const fullStackProjects = allProjects.filter(p => p.category === "fullstack");
 const wordpressProjects = allProjects.filter(p => p.category === "wordpress");
+const shopifyProjects = allProjects.filter(p => p.category === "shopify");
 
 // Reusable component for project cards
 const ProjectCard = ({ project }) => (
@@ -279,6 +310,12 @@ export default function Projects() {
           <ProjectSection 
             title=" WordPress Projects" 
             projects={wordpressProjects} 
+          />
+
+          {/* Shopify Projects Section */}
+          <ProjectSection 
+            title="Shopify Projects" 
+            projects={shopifyProjects} 
           />
         </div>
 
