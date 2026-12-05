@@ -2,27 +2,23 @@ import { useEffect } from "react";
 import {
   MapPinIcon,
   AtSymbolIcon,
-  CalendarIcon,
   AcademicCapIcon,
   BriefcaseIcon,
 } from "@heroicons/react/20/solid";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import pfp from "./../pfpData";
+
 const features = [
   {
-    name: "Age:",
-    description: "18 years old",
-    icon: CalendarIcon,
+    name: "Location:",
+    description: "Pakistan · Remote",
+    icon: MapPinIcon,
   },
   {
     name: "Email:",
-    description: "name@example.com",
+    description: "syedzamanhaider8@gmail.com",
     icon: AtSymbolIcon,
-  },
-  {
-    name: "Location:",
-    description: "India, Earth",
-    icon: MapPinIcon,
   },
 ];
 
@@ -44,23 +40,13 @@ export default function About() {
                 About Me
               </p>
               <p className="mt-6 text-lg leading-8" data-aos="fade-right">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras
-                suscipit lobortis nisi, consequat semper lacus tempor sit amet.
-                Sed elit orci, pretium sed velit sit amet, venenatis pretium
-                magna. Nam pharetra dictum urna, non vestibulum mauris vulputate
-                ut. Sed eros nisi, dapibus vitae consequat non, mollis et
-                tortor. Maecenas bibendum nunc eu cursus maximus. Fusce
-                ultricies ornare neque, vel varius libero euismod eget. Nulla
-                sodales blandit lacus, id maximus quam interdum in. Morbi eu
-                velit ut mi semper sollicitudin finibus aliquam nisi.
-                Pellentesque habitant morbi tristique senectus et netus et
-                malesuada fames ac turpis egestas. Ut accumsan faucibus urna vel
-                placerat. Donec euismod dui enim, tincidunt suscipit mauris
-                lacinia vel. Fusce eget risus eget leo euismod porta. Aliquam
-                dapibus sapien vitae eros pulvinar, in auctor ligula porta. Nam
-                ac porttitor risus, nec blandit nulla. Nam erat erat, venenatis
-                quis scelerisque nec, rhoncus id mi. Suspendisse molestie nibh
-                purus, quis semper tellus pulvinar eget.
+                Full-stack developer with 5+ years of experience, Pakistan-based
+                and working remotely with international clients. I build web
+                applications with React, Next.js, Node, Python and Django,
+                alongside WordPress/WooCommerce and Shopify stores. I also
+                build AI automation systems using Claude Code and modern LLM
+                tools — including live AI receptionists and n8n workflow
+                automations.
               </p>
             </div>
           </div>
@@ -71,8 +57,8 @@ export default function About() {
         >
           <img
             className="w-[38rem] ring-2 ring-base-300 max-w-none rounded-xl shadow-xl sm:w-[57rem]"
-            src="https://fastly.picsum.photos/id/473/5000/3333.jpg?hmac=OrrE0aUqLbLCJ9PAlSn0dIRHjOnuuuev9IjuO3PGZf8"
-            alt="Person"
+            src={pfp}
+            alt="Zaman Haider"
           />
         </div>
       </div>
@@ -89,13 +75,10 @@ export default function About() {
                   Experience
                 </h2>
                 <p className="mt-3 list-item list-inside">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  Software Engineer — NetSol Technologies (2020–2023)
                 </p>
                 <p className="mt-3 list-item list-inside">
-                  Vestibulum vitae augue sit amet ex laoreet euismod sed eu dui.
-                </p>
-                <p className="mt-3 list-item list-inside">
-                  Fusce et leo nec elit mollis sollicitudin.
+                  Software Engineer — Devsinc (2023–2026)
                 </p>
               </div>
               <div
@@ -110,13 +93,7 @@ export default function About() {
                   Education
                 </h2>
                 <p className="mt-3 list-item list-inside">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                </p>
-                <p className="mt-3 list-item list-inside">
-                  Vestibulum vitae augue sit amet ex laoreet euismod sed eu dui.
-                </p>
-                <p className="mt-3 list-item list-inside">
-                  Fusce et leo nec elit mollis sollicitudin.
+                  BSCS — completed July 2025
                 </p>
               </div>
             </div>

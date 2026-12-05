@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { SunIcon, MoonIcon } from '@heroicons/react/24/solid'
 import Hero from './components/Hero'
-// import About from './components/About'
+import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
-// import Footer from './components/Footer'
+import Footer from './components/Footer'
 
 function ThemeToggle() {
   const [theme, setTheme] = useState(() => {
@@ -43,11 +43,11 @@ export default function App() {
     <div className="overflow-x-hidden">
       <ThemeToggle />
       <Hero />
-      {/* <About /> */}
+      <About />
       <Skills />
       <Projects />
       {/* <Contact /> */}
-      {/* <Footer /> */}
+      <Footer />
     </div>
   )
 }

@@ -16,6 +16,58 @@ import skylights from "./../skylights.png"
 const allProjects = [
   {
     id: 1,
+    name: "Deskly AI for Dental",
+    imageSrc: null,
+    href: "https://deskly-dental.vercel.app/",
+    used: "AI Voice Agent, LLM, Telephony, Calendar Booking",
+    description: "AI receptionist for dental practices: answers calls 24/7, books/changes appointments, handles patient questions. Live demo line +1 (860) 474-8085.",
+    flip: "flip-left",
+    category: "ai",
+    demoLine: "+1 (860) 474-8085"
+  },
+  {
+    id: 2,
+    name: "Deskly AI for HVAC",
+    imageSrc: null,
+    href: "https://deskly-hvac.vercel.app/",
+    used: "AI Voice Agent, LLM, Telephony, Dispatch Booking",
+    description: "AI receptionist for HVAC companies: answers calls, qualifies jobs, books into calendar. Live demo line +1 (571) 571-1929.",
+    flip: "flip-left",
+    category: "ai",
+    demoLine: "+1 (571) 571-1929"
+  },
+  {
+    id: 3,
+    name: "Deskly AI for Real Estate",
+    imageSrc: null,
+    href: "https://deskly-real-estate.vercel.app/",
+    used: "AI Call + SMS Agent, n8n, Groq LLM, Twilio",
+    description: "AI ISA for real estate teams: instant call + text response to leads, 4-question qualification, showing booking, follow-up nurture.",
+    flip: "flip-left",
+    category: "ai"
+  },
+  {
+    id: 4,
+    name: "Deskly AI (Umbrella Platform)",
+    imageSrc: null,
+    href: "https://deskly-ai.vercel.app/",
+    used: "React/Vite, LLM Integration, Voice AI",
+    description: "One AI receptionist platform covering Dental, HVAC, Real Estate and Home Services with live demos and booking.",
+    flip: "flip-right",
+    category: "ai"
+  },
+  {
+    id: 5,
+    name: "Real Estate Lead Automation System (n8n)",
+    imageSrc: null,
+    href: "https://deskly-real-estate.vercel.app/",
+    used: "n8n, Groq (gpt-oss-120b), Twilio, RentCast, Google Calendar",
+    description: "5-workflow automation: lead intake + valuation, reply routing, Day 2/Day 5 nurture, listing + showing flow, monthly keep-in-touch. Built and tested system.",
+    flip: "flip-right",
+    category: "ai"
+  },
+  {
+    id: 6,
     name: "Euphoria ",
     imageSrc: euphoria ,
     href: "https://euphoria.com.mx/",
@@ -25,7 +77,7 @@ const allProjects = [
     category: "fullstack"
   },
   {
-    id: 1,
+    id: 7,
     name: "Mission Control ",
     imageSrc: MissionControl ,
     href: "https://missioncontrol.co/",
@@ -35,7 +87,7 @@ const allProjects = [
     category: "fullstack"
   },
    {
-    id: 2,
+    id: 8,
     name: "ORBYTE-Design & development Studio ",
     imageSrc: orbyte ,
     href: "https://orbyte.studio/",
@@ -45,7 +97,7 @@ const allProjects = [
     category: "fullstack"
   },
   {
-    id: 2,
+    id: 9,
     name: "Poezabride ",
     imageSrc: poezabride ,
     href: "https://poezabride.com/",
@@ -55,7 +107,7 @@ const allProjects = [
     category: "fullstack"
   },
   {
-    id: 4,
+    id: 10,
     name: "Risk Solved",
     imageSrc: risk,
     href: "https://www.risksolved.com/",
@@ -65,7 +117,7 @@ const allProjects = [
     category: "fullstack"
   },
   {
-    id: 5,
+    id: 11,
     name: "Skylights",
     imageSrc: skylights,
     href: "https://skylights.tech/",
@@ -75,7 +127,7 @@ const allProjects = [
     category: "wordpress"
   },
   {
-    id: 5,
+    id: 12,
     name: "Bastion Cycles",
     imageSrc: bikes,
     href: "https://bastioncycles.com/",
@@ -85,7 +137,7 @@ const allProjects = [
     category: "wordpress"
   },
   {
-    id: 6,
+    id: 13,
     name: "Stable",
     imageSrc: StableappCloud,
     href: "https://www.stableapp.cloud/",
@@ -95,7 +147,7 @@ const allProjects = [
     category: "wordpress"
   },
   {
-    id: 7,
+    id: 14,
     name: "busplanner",
     imageSrc: busPlanner,
     href: "https://busplanner.com/",
@@ -105,7 +157,7 @@ const allProjects = [
     category: "wordpress"
   },
   {
-    id: 8,
+    id: 15,
     name: "Throttle Haus",
     imageSrc: throttlehaus,
     href: "https://throttlehaus.ca/",
@@ -115,7 +167,7 @@ const allProjects = [
     category: "wordpress"
   },
   {
-    id: 9,
+    id: 16,
     name: "WMZA",
     imageSrc: wmza,
     href: "https://www.wmza.co.nz/",
@@ -127,6 +179,7 @@ const allProjects = [
 ];
 
 // Projects ko categories mein divide karna
+const aiProjects = allProjects.filter(p => p.category === "ai");
 const fullStackProjects = allProjects.filter(p => p.category === "fullstack");
 const wordpressProjects = allProjects.filter(p => p.category === "wordpress");
 
@@ -139,17 +192,26 @@ const ProjectCard = ({ project }) => (
       project.flip === "flip-left" ? "flip-left" : "flip-right"
     }
   >
-    <div className="relative h-64 overflow-y-scroll scrollbar-hide rounded-md rounded-t-2xl">
-      <img
-        src={project.imageSrc}
-        alt={project.name}
-        className="w-full object-contain"
-      />
+    {project.imageSrc ? (
+      <div className="relative h-64 overflow-y-scroll scrollbar-hide rounded-md rounded-t-2xl">
+        <img
+          src={project.imageSrc}
+          alt={project.name}
+          className="w-full object-contain"
+        />
 
-      <button className="fixed top-[45%] left-[45%] border-2 font-bold text-2xl text-black animate-bounce  border-black rounded-full w-10 h-10">
-        ↓
-      </button>
-    </div>
+        <button className="fixed top-[45%] left-[45%] border-2 font-bold text-2xl text-black animate-bounce  border-black rounded-full w-10 h-10">
+          ↓
+        </button>
+      </div>
+    ) : (
+      <div className="relative h-64 rounded-md rounded-t-2xl bg-gradient-to-br from-primary/20 via-base-300 to-secondary/20 flex flex-col items-center justify-center p-6 text-center">
+        <h4 className="text-2xl font-bold mb-3">{project.name}</h4>
+        {project.demoLine && (
+          <span className="badge badge-primary badge-lg">LIVE DEMO</span>
+        )}
+      </div>
+    )}
 
     <div className="mt-4 flex justify-between p-4">
       <div className="p-4">
@@ -201,6 +263,12 @@ export default function Projects() {
         </p>
 
         <div className="mt-16">
+          {/* AI Automation Projects Section */}
+          <ProjectSection 
+            title="AI Automation Projects" 
+            projects={aiProjects} 
+          />
+
           {/* Full Stack Projects Section */}
           <ProjectSection 
             title=" Full Stack Projects" 

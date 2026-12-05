@@ -62,7 +62,7 @@ const frameWorks = [
     icon: CheckCircleIcon,
   },
   {
-    name: "Angualar.js",
+    name: "Angular",
     value: 70,
     icon: CheckCircleIcon,
   },
@@ -114,6 +114,21 @@ const frameWorks = [
   {
     name: "Chakra UI",
     value: 60,
+    icon: CheckCircleIcon,
+  },
+  {
+    name: "Shopify",
+    value: 75,
+    icon: CheckCircleIcon,
+  },
+  {
+    name: "WooCommerce",
+    value: 85,
+    icon: CheckCircleIcon,
+  },
+  {
+    name: "Shopify Liquid",
+    value: 70,
     icon: CheckCircleIcon,
   }
 ];
@@ -200,6 +215,26 @@ const otherTechnologies = [
   {
     name: "Firebase",
     value: 40,
+    icon: CheckCircleIcon,
+  },
+  {
+    name: "n8n Automation",
+    value: 85,
+    icon: CheckCircleIcon,
+  },
+  {
+    name: "LLM APIs — OpenAI / Groq",
+    value: 85,
+    icon: CheckCircleIcon,
+  },
+  {
+    name: "Twilio & Voice AI",
+    value: 75,
+    icon: CheckCircleIcon,
+  },
+  {
+    name: "Prompt Engineering",
+    value: 80,
     icon: CheckCircleIcon,
   },
 ];

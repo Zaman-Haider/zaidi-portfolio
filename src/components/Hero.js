@@ -13,7 +13,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 
 const navigation = [
-  // { name: 'About Me', id: 'about' },
+  { name: "About", id: "about" },
   { name: "Skills", id: "skills" },
   { name: "Projects", id: "projects" },
   // { name: "Contact Me", id: "contact" },
@@ -152,7 +152,7 @@ export default function Hero() {
             <div className="grid justify-center items-center">
               <img
                 src={pfp}
-                alt="Faizan Fareed Khan"
+                alt="Zaman Haider"
                 className="w-72 rounded-full drop-shadow-2xl"
               />
             </div>
@@ -175,6 +175,10 @@ export default function Hero() {
                       2000,
                       "I'm an AI-Assisted Developer",
                       2000,
+                      "I'm an AI Automation Developer",
+                      2000,
+                      "I'm a WordPress & Shopify Developer",
+                      2000,
                     ]}
                     speed={50}
                     repeat={Infinity}
@@ -191,6 +195,7 @@ export default function Hero() {
                     Passionate about creating seamless user experiences and
                     staying updated with modern technologies to deliver
                     high-quality solutions.
+                    I also build AI automation systems — live AI receptionists for dental, HVAC and real estate businesses, plus n8n workflow automations.
                   </p>
                 </div>
                 <div className="mt-10 flex items-center justify-center gap-x-4">
