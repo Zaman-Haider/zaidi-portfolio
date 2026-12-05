@@ -12,12 +12,13 @@ import wmza from "./../wmza.png"
 import euphoria from "./../euphoria.png"
 import poezabride from "./../poezabride.png"
 import skylights from "./../skylights.png"
+import { desklyDental, desklyHvac, desklyRealEstate, desklyUmbrella, n8nSystem, ndure, fashionNova, kith } from "../assets/projectImages"
 
 const allProjects = [
   {
     id: 1,
     name: "Deskly AI for Dental",
-    imageSrc: null,
+    imageSrc: desklyDental,
     href: "https://deskly-dental.vercel.app/",
     used: "AI Voice Agent, LLM, Telephony, Calendar Booking",
     description: "AI receptionist for dental practices: answers calls 24/7, books/changes appointments, handles patient questions. Live demo line +1 (860) 474-8085.",
@@ -28,7 +29,7 @@ const allProjects = [
   {
     id: 2,
     name: "Deskly AI for HVAC",
-    imageSrc: null,
+    imageSrc: desklyHvac,
     href: "https://deskly-hvac.vercel.app/",
     used: "AI Voice Agent, LLM, Telephony, Dispatch Booking",
     description: "AI receptionist for HVAC companies: answers calls, qualifies jobs, books into calendar. Live demo line +1 (571) 571-1929.",
@@ -39,7 +40,7 @@ const allProjects = [
   {
     id: 3,
     name: "Deskly AI for Real Estate",
-    imageSrc: null,
+    imageSrc: desklyRealEstate,
     href: "https://deskly-real-estate.vercel.app/",
     used: "AI Call + SMS Agent, n8n, Groq LLM, Twilio",
     description: "AI ISA for real estate teams: instant call + text response to leads, 4-question qualification, showing booking, follow-up nurture.",
@@ -49,7 +50,7 @@ const allProjects = [
   {
     id: 4,
     name: "Deskly AI (Umbrella Platform)",
-    imageSrc: null,
+    imageSrc: desklyUmbrella,
     href: "https://deskly-ai.vercel.app/",
     used: "React/Vite, LLM Integration, Voice AI",
     description: "One AI receptionist platform covering Dental, HVAC, Real Estate and Home Services with live demos and booking.",
@@ -59,7 +60,7 @@ const allProjects = [
   {
     id: 5,
     name: "Real Estate Lead Automation System (n8n)",
-    imageSrc: null,
+    imageSrc: n8nSystem,
     href: "https://deskly-real-estate.vercel.app/",
     used: "n8n, Groq (gpt-oss-120b), Twilio, RentCast, Google Calendar",
     description: "5-workflow automation: lead intake + valuation, reply routing, Day 2/Day 5 nurture, listing + showing flow, monthly keep-in-touch. Built and tested system.",
@@ -179,7 +180,7 @@ const allProjects = [
   {
     id: 17,
     name: "NDURE",
-    imageSrc: null,
+    imageSrc: ndure,
     href: "https://www.ndure.com/",
     used: "Shopify, Liquid, Theme Development, Store Setup",
     description: "Complete Shopify store build for NDURE, a Pakistani footwear brand (men, women & kids shoes). Full store setup, theme build and launch.",
@@ -189,7 +190,7 @@ const allProjects = [
   {
     id: 18,
     name: "Fashion Nova",
-    imageSrc: null,
+    imageSrc: fashionNova,
     href: "https://www.fashionnova.com/",
     used: "Shopify, Hydrogen/Oxygen, Theme Customization",
     description: "Theme customization work on Fashion Nova's Shopify storefront (headless Shopify / Hydrogen setup): layout and theme-level changes.",
@@ -199,7 +200,7 @@ const allProjects = [
   {
     id: 19,
     name: "Kith",
-    imageSrc: null,
+    imageSrc: kith,
     href: "https://kith.com/",
     used: "Shopify, Liquid, Theme Customization",
     description: "Theme customization work on Kith's Shopify storefront: theme-level layout and styling changes for the fashion/lifestyle brand's online store.",
@@ -230,6 +231,9 @@ const ProjectCard = ({ project }) => (
           alt={project.name}
           className="w-full object-contain"
         />
+        {project.demoLine && (
+          <span className="badge badge-primary badge-lg absolute top-3 left-3 z-10">LIVE DEMO</span>
+        )}
 
         <button className="fixed top-[45%] left-[45%] border-2 font-bold text-2xl text-black animate-bounce  border-black rounded-full w-10 h-10">
           ↓
