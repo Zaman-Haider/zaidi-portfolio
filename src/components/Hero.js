@@ -13,7 +13,6 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 
 const navigation = [
-  { name: "About", id: "about" },
   { name: "Skills", id: "skills" },
   { name: "Projects", id: "projects" },
   // { name: "Contact Me", id: "contact" },
