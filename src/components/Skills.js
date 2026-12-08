@@ -31,6 +31,12 @@ const frameWorks = [
   { name: "Shopify Liquid", value: 70 },
 ];
 
+const automationPlatforms = [
+  { name: "GoHighLevel" },
+  { name: "Zapier" },
+  { name: "Make.com" },
+];
+
 const operatingSystem = [
   { name: "Windows", value: 60 },
   { name: "Linux Ubuntu", value: 90 },
@@ -60,6 +66,7 @@ const otherTechnologies = [
 const groups = [
   { title: "Core Programming Languages", skills: core },
   { title: "Front-end Development", skills: frameWorks },
+  { title: "Automation Platforms", skills: automationPlatforms },
   { title: "Other Technologies", skills: otherTechnologies },
   { title: "Operating Systems", skills: operatingSystem },
 ];
