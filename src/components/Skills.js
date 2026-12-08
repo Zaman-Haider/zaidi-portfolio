@@ -83,9 +83,18 @@ export default function Skills() {
         </div>
       </Reveal>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      {/* Masonry-style two-column layout: each card is only as tall as its
+          own content (no row stretching, no fixed heights), with one even
+          24px gap between every card. break-inside-avoid keeps a card
+          from splitting across columns. */}
+      <div className="mt-10 columns-1 gap-6 lg:columns-2">
         {groups.map((group, i) => (
-          <Reveal key={group.title} variant="up" delay={(i % 2) * 90}>
+          <Reveal
+            key={group.title}
+            variant="up"
+            delay={(i % 2) * 90}
+            className="mb-6 break-inside-avoid"
+          >
             <div className="border border-[var(--line)] bg-[var(--surface)] p-6">
               <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
                 [{String(i + 1).padStart(2, "0")}]
