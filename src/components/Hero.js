@@ -11,12 +11,12 @@ const stats = [
 export default function Hero() {
   return (
     <section id="home" className="pt-4 lg:pt-10">
-      <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:gap-14">
-        <Reveal variant="fade">
+      <div className="flex flex-col gap-10 md:flex-row md:items-start md:gap-14">
+        <Reveal variant="fade" className="w-[250px] max-w-full shrink-0">
           <img
             src={pfp}
             alt="Zaman Haider"
-            className="h-[250px] w-[250px] shrink-0 rounded-[4px] border border-black/20 object-cover"
+            className="hero-photo aspect-square h-auto w-full rounded-[4px] border border-black/20 object-cover"
           />
         </Reveal>
         <Reveal variant="up" delay={120} className="min-w-0">

@@ -59,6 +59,12 @@ h4,
   color: #0a0a0a;
 }
 
+/* Hero portrait: always a perfect square. Plain CSS (not a Tailwind
+   utility) so the rule is emitted no matter what Tailwind generates. */
+.hero-photo {
+  aspect-ratio: 1 / 1;
+}
+
 /* width */
 ::-webkit-scrollbar {
   width: 10px;

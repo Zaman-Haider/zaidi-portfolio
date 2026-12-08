@@ -6,12 +6,13 @@ import { useEffect, useRef, useState } from "react";
  * cards. Monochrome only, mix-blend-difference so it stays visible in
  * both light and dark themes.
  *
- * Desktop only: enables itself only on fine-pointer devices and when
- * the user has not asked for reduced motion. The native cursor is
- * hidden only while this component is mounted (class on <html>), so a
- * JS failure can never leave the page cursor-less. Touch devices are
- * untouched. pointer-events: none, so clicking and text selection
- * are unaffected.
+ * Desktop only: enables itself only on fine-pointer devices that can
+ * hover (a real mouse/trackpad) and when the user has not asked for
+ * reduced motion. The native cursor is hidden only while this component
+ * is mounted (class on <html>), so a JS failure can never leave the
+ * page cursor-less. Touch devices are untouched — including phones in
+ * desktop mode, which can report a fine pointer but cannot hover.
+ * pointer-events: none, so clicking and text selection are unaffected.
  */
 export default function CustomCursor() {
   const dotRef = useRef(null);
@@ -19,7 +20,9 @@ export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const finePointer = window.matchMedia(
+      "(pointer: fine) and (hover: hover)"
+    ).matches;
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
