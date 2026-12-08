@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 const stats = [
   { value: "5+", label: "Years of Experience" },
-  { value: "18", label: "Projects" },
+  { value: "17", label: "Projects" },
   { value: "Available", label: "Work Status", dot: true },
 ];
 

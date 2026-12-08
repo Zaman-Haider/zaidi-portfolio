@@ -1,4 +1,4 @@
-import { desklyDental, desklyHvac, desklyRealEstate, desklyUmbrella, n8nSystem, ndure, fashionNova, kith, euphoria, missionControl, poezabride, risk, skylights, bastionCycles, stable, busPlanner, throttleHaus, wmza } from "../assets/projectImages"
+import { desklyDental, desklyHvac, desklyRealEstate, n8nSystem, ndure, fashionNova, kith, euphoria, missionControl, poezabride, risk, skylights, bastionCycles, stable, busPlanner, throttleHaus, wmza } from "../assets/projectImages"
 import Reveal from "./Reveal"
 
 const allProjects = [
@@ -32,16 +32,6 @@ const allProjects = [
     used: "AI Call + SMS Agent, n8n, Groq LLM, Twilio",
     description: "AI ISA for real estate teams: instant call + text response to leads, 4-question qualification, showing booking, follow-up nurture.",
     flip: "flip-left",
-    category: "ai"
-  },
-  {
-    id: 4,
-    name: "Deskly AI (Umbrella Platform)",
-    imageSrc: desklyUmbrella,
-    href: "https://deskly-ai.vercel.app/",
-    used: "React/Vite, LLM Integration, Voice AI",
-    description: "One AI receptionist platform covering Dental, HVAC, Real Estate and Home Services with live demos and booking.",
-    flip: "flip-right",
     category: "ai"
   },
   {
