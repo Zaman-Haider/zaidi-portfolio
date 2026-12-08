@@ -1,14 +1,4 @@
-import risk from "./../risk.png";
-import MissionControl from "./../MissionControl .png";
-import bikes from "./../bikes.png";
-import busPlanner from "./../BusPlanner.png";
-import StableappCloud from "./../StableappCloud.png";
-import throttlehaus from "./../ThrottleHaus.png";
-import wmza from "./../wmza.png"
-import euphoria from "./../euphoria.png"
-import poezabride from "./../poezabride.png"
-import skylights from "./../skylights.png"
-import { desklyDental, desklyHvac, desklyRealEstate, desklyUmbrella, n8nSystem, ndure, fashionNova, kith } from "../assets/projectImages"
+import { desklyDental, desklyHvac, desklyRealEstate, desklyUmbrella, n8nSystem, ndure, fashionNova, kith, euphoria, missionControl, poezabride, risk, skylights, bastionCycles, stable, busPlanner, throttleHaus, wmza } from "../assets/projectImages"
 import Reveal from "./Reveal"
 
 const allProjects = [
@@ -77,7 +67,7 @@ const allProjects = [
   {
     id: 7,
     name: "Mission Control ",
-    imageSrc: MissionControl ,
+    imageSrc: missionControl,
     href: "https://missioncontrol.co/",
     used: "ReactJS, Next.js, Sanity",
     description: "A branding agency and creative capital partner for high-growth startups",
@@ -117,7 +107,7 @@ const allProjects = [
   {
     id: 12,
     name: "Bastion Cycles",
-    imageSrc: bikes,
+    imageSrc: bastionCycles,
     href: "https://bastioncycles.com/",
     used: "WordPress Core, CSS3",
     description: "Bastion Cycles Manufacturing",
@@ -127,7 +117,7 @@ const allProjects = [
   {
     id: 13,
     name: "Stable",
-    imageSrc: StableappCloud,
+    imageSrc: stable,
     href: "https://www.stableapp.cloud/",
     used: "WordPress Core, CSS3",
     description: "Discover Stable, your go-to solution for AWS cloud savings.",
@@ -147,7 +137,7 @@ const allProjects = [
   {
     id: 15,
     name: "Throttle Haus",
-    imageSrc: throttlehaus,
+    imageSrc: throttleHaus,
     href: "https://throttlehaus.ca/",
     used: "WordPress,WooCommerce,PHP,MySQL,Stripe API,Vanilla JS,BEM CSS",
     description: "Custom WooCommerce theme with advanced product filtering, payment integration.",
@@ -210,6 +200,8 @@ const ProjectCard = ({ project, index }) => (
         <img
           src={project.imageSrc}
           alt={project.name}
+          loading="lazy"
+          decoding="async"
           className="w-full object-contain"
         />
         {project.demoLine && (
