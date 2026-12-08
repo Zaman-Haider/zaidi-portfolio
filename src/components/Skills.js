@@ -1,370 +1,102 @@
-import { useEffect } from "react";
-import { CheckCircleIcon } from "@heroicons/react/24/solid";
-import AOS from "aos";
-import "aos/dist/aos.css";
-
 const core = [
-  {
-    name: "JavaScript",
-    value: 90,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "TypeScript",
-    value: 75,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Python",
-    value: 80,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "C#",
-    value: 50,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "PHP",
-    value: 65,
-    icon: CheckCircleIcon,
-  },
+  { name: "JavaScript", value: 90 },
+  { name: "TypeScript", value: 75 },
+  { name: "Python", value: 80 },
+  { name: "C#", value: 50 },
+  { name: "PHP", value: 65 },
 ];
+
 const frameWorks = [
-  {
-    name: "HTML",
-    value: 95,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "CSS",
-    value: 95,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "WordPress",
-    value: 90,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "PHP",
-    value: 90,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "React.js",
-    value: 80,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Vue.js",
-    value: 75,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Angular",
-    value: 70,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Next.js",
-    value: 80,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Django",
-    value: 80,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Django REST Framework",
-    value: 75,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "HTMX",
-    value: 70,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Tailwind CSS",
-    value: 80,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Bootstrap 5",
-    value: 60,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Material UI",
-    value: 60,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "SASS",
-    value: 60,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Styled Components",
-    value: 60,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Chakra UI",
-    value: 60,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Shopify",
-    value: 75,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "WooCommerce",
-    value: 85,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Shopify Liquid",
-    value: 70,
-    icon: CheckCircleIcon,
-  }
+  { name: "HTML", value: 95 },
+  { name: "CSS", value: 95 },
+  { name: "WordPress", value: 90 },
+  { name: "PHP", value: 90 },
+  { name: "React.js", value: 80 },
+  { name: "Vue.js", value: 75 },
+  { name: "Angular", value: 70 },
+  { name: "Next.js", value: 80 },
+  { name: "Django", value: 80 },
+  { name: "Django REST Framework", value: 75 },
+  { name: "HTMX", value: 70 },
+  { name: "Tailwind CSS", value: 80 },
+  { name: "Bootstrap 5", value: 60 },
+  { name: "Material UI", value: 60 },
+  { name: "SASS", value: 60 },
+  { name: "Styled Components", value: 60 },
+  { name: "Chakra UI", value: 60 },
+  { name: "Shopify", value: 75 },
+  { name: "WooCommerce", value: 85 },
+  { name: "Shopify Liquid", value: 70 },
 ];
 
 const operatingSystem = [
-  {
-    name: "Windows",
-    value: 60,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Linux Ubuntu",
-    value: 90,
-    icon: CheckCircleIcon,
-  },
+  { name: "Windows", value: 60 },
+  { name: "Linux Ubuntu", value: 90 },
 ];
 
 const otherTechnologies = [
-  {
-    name: "Git & GitHub",
-    value: 80,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "MongoDB",
-    value: 60,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Node.js",
-    value: 50,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Express.js",
-    value: 40,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "SQL",
-    value: 40,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "PostgreSQL",
-    value: 65,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Claude Code (AI-Assisted Development)",
-    value: 90,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "AI Automation & LLM Integration",
-    value: 85,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "REST APIs",
-    value: 85,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Docker",
-    value: 60,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Redis",
-    value: 55,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Celery",
-    value: 55,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Cloud Deployment (AWS / Vercel)",
-    value: 70,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Firebase",
-    value: 40,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "n8n Automation",
-    value: 85,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "LLM APIs — OpenAI / Groq",
-    value: 85,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Twilio & Voice AI",
-    value: 75,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "Prompt Engineering",
-    value: 80,
-    icon: CheckCircleIcon,
-  },
+  { name: "Git & GitHub", value: 80 },
+  { name: "MongoDB", value: 60 },
+  { name: "Node.js", value: 50 },
+  { name: "Express.js", value: 40 },
+  { name: "SQL", value: 40 },
+  { name: "PostgreSQL", value: 65 },
+  { name: "Claude Code (AI-Assisted Development)", value: 90 },
+  { name: "AI Automation & LLM Integration", value: 85 },
+  { name: "REST APIs", value: 85 },
+  { name: "Docker", value: 60 },
+  { name: "Redis", value: 55 },
+  { name: "Celery", value: 55 },
+  { name: "Cloud Deployment (AWS / Vercel)", value: 70 },
+  { name: "Firebase", value: 40 },
+  { name: "n8n Automation", value: 85 },
+  { name: "LLM APIs: OpenAI / Groq", value: 85 },
+  { name: "Twilio & Voice AI", value: 75 },
+  { name: "Prompt Engineering", value: 80 },
+];
+
+const groups = [
+  { title: "Core Programming Languages", skills: core },
+  { title: "Front-end Development", skills: frameWorks },
+  { title: "Other Technologies", skills: otherTechnologies },
+  { title: "Operating Systems", skills: operatingSystem },
 ];
 
 export default function Skills() {
-  useEffect(() => {
-    AOS.init({ duration: 2000 });
-  }, []);
   return (
-    <div className="lg:py-24 " id="skills">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-xl leading-7">Explore my</h2>
-          <p className="mt-2 text-4xl font-bold tracking-tight sm:text-6xl">
-            Skills
-          </p>
-        </div>
-        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:gap-y-10">
-          <div
-            className="mt-10 max-w-2xl sm:mt-10 lg:mt-10 lg:max-w-4xl bg-base-200 ring-2 ring-base-300 rounded-2xl p-5 shadow-xl "
-            data-aos="zoom-in"
-          >
-            <p className="text-2xl text-center font-bold mb-6">
-              Core Programming Languages
-            </p>
-            <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-6 lg:max-w-none lg:grid-cols-2 lg:gap-y-6">
-              {core.map((core) => (
-                <div key={core.name} className="relative pl-16">
-                  <dt className="text-base font-semibold leading-7">
-                    <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg">
-                      <core.icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                    {core.name}
-                  </dt>
-                  <dd className="mt-2 text-base leading-7">
-                    <progress
-                      className="progress w-3/4"
-                      value={core.value}
-                      max="100"
-                    ></progress>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div
-            className="mt-10 max-w-2xl sm:mt-10 lg:mt-10 lg:max-w-4xl bg-base-200 ring-2 ring-base-300 rounded-2xl p-5 shadow-xl lg:h-[250px] lg:overflow-x-hidden lg:overflow-y-scroll"
-            data-aos="zoom-in"
-          >
-            <p className="text-2xl text-center font-bold mb-6">
-              Front-end Development{" "}
-            </p>
-            <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-6 lg:max-w-none lg:grid-cols-2 lg:gap-y-6">
-              {frameWorks.map((frameWorks) => (
-                <div key={frameWorks.name} className="relative pl-16">
-                  <dt className="text-base font-semibold leading-7">
-                    <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg">
-                      <frameWorks.icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                    {frameWorks.name}
-                  </dt>
-                  <dd className="mt-2 text-base leading-7">
-                    <progress
-                      className="progress w-3/4"
-                      value={frameWorks.value}
-                      max="100"
-                    ></progress>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div
-            className="mt-10 max-w-2xl sm:mt-10 lg:mt-10 lg:max-w-4xl bg-base-200 ring-2 ring-base-300 rounded-2xl p-5 shadow-xl
-            lg:h-[250px] lg:overflow-x-hidden lg:overflow-y-scroll
-            "
-            data-aos="zoom-in"
-          >
-            <p className="text-2xl text-center font-bold mb-6">
-              Other Technologies
-            </p>
-            <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-6 lg:max-w-none lg:grid-cols-2 lg:gap-y-6">
-              {otherTechnologies.map((os) => (
-                <div key={os.name} className="relative pl-16">
-                  <dt className="text-base font-semibold leading-7">
-                    <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg">
-                      <os.icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                    {os.name}
-                  </dt>
-                  <dd className="mt-2 text-base leading-7">
-                    <progress
-                      className="progress w-3/4"
-                      value={os.value}
-                      max="100"
-                    ></progress>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div
-            className="mt-10 max-w-2xl sm:mt-10 lg:mt-10 lg:max-w-4xl bg-base-200 ring-2 ring-base-300 rounded-2xl p-5 shadow-xl "
-            data-aos="zoom-in"
-          >
-            <p className="text-2xl text-center font-bold mb-6">
-              Operating Systems O/S
-            </p>
-            <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-6 lg:max-w-none lg:grid-cols-2 lg:gap-y-6">
-              {operatingSystem.map((os) => (
-                <div key={os.name} className="relative pl-16">
-                  <dt className="text-base font-semibold leading-7">
-                    <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg">
-                      <os.icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                    {os.name}
-                  </dt>
-                  <dd className="mt-2 text-base leading-7">
-                    <progress
-                      className="progress w-3/4"
-                      value={os.value}
-                      max="100"
-                    ></progress>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
+    <section id="skills" className="pt-20">
+      <div className="flex items-center gap-4">
+        <h2 className="shrink-0 font-mono text-sm font-bold uppercase tracking-widest text-[var(--text)]">
+          Skills
+        </h2>
+        <div className="h-px flex-1 bg-[var(--line)]" />
       </div>
-    </div>
+
+      <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {groups.map((group, i) => (
+          <div
+            key={group.title}
+            className="border border-[var(--line)] bg-[var(--surface)] p-6"
+          >
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+              [{String(i + 1).padStart(2, "0")}]
+            </p>
+            <h3 className="mt-2 font-sans text-xl font-bold text-[var(--text)]">
+              {group.title}
+            </h3>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {group.skills.map((skill) => (
+                <span
+                  key={skill.name}
+                  className="border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 font-mono text-[12px] leading-5 text-[var(--text)]"
+                >
+                  {skill.name}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

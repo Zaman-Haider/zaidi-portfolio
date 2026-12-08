@@ -1,6 +1,3 @@
-import { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import risk from "./../risk.png";
 import orbyte from "./../688e5e2cbd231604762009.jpg";
 import MissionControl from "./../MissionControl .png";
@@ -216,117 +213,119 @@ const wordpressProjects = allProjects.filter(p => p.category === "wordpress");
 const shopifyProjects = allProjects.filter(p => p.category === "shopify");
 
 // Reusable component for project cards
-const ProjectCard = ({ project }) => (
-  <div
-    key={project.id}
-    className="group relative ring-2 ring-base-300 bg-base-200 rounded-2xl shadow-xl"
-    data-aos={
-      project.flip === "flip-left" ? "flip-left" : "flip-right"
-    }
-  >
+const ProjectCard = ({ project, index }) => (
+  <div className="group relative border border-[var(--line)] bg-[var(--surface)]">
     {project.imageSrc ? (
-      <div className="relative h-64 overflow-y-scroll scrollbar-hide rounded-md rounded-t-2xl">
+      <div className="relative h-64 overflow-y-scroll scrollbar-hide border-b border-[var(--line)]">
         <img
           src={project.imageSrc}
           alt={project.name}
           className="w-full object-contain"
         />
         {project.demoLine && (
-          <span className="badge badge-primary badge-lg absolute top-3 left-3 z-10">LIVE DEMO</span>
+          <span className="absolute left-3 top-3 z-10 border border-[var(--line)] bg-[var(--surface)] px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text)]">
+            Live Demo
+          </span>
         )}
-
-        <button className="fixed top-[45%] left-[45%] border-2 font-bold text-2xl text-black animate-bounce  border-black rounded-full w-10 h-10">
-          ↓
-        </button>
       </div>
     ) : (
-      <div className="relative h-64 rounded-md rounded-t-2xl bg-gradient-to-br from-primary/20 via-base-300 to-secondary/20 flex flex-col items-center justify-center p-6 text-center">
-        <h4 className="text-2xl font-bold mb-3">{project.name}</h4>
+      <div className="relative flex h-64 flex-col items-center justify-center border-b border-[var(--line)] p-6 text-center">
+        <h4 className="font-sans text-2xl font-bold">{project.name}</h4>
         {project.demoLine && (
-          <span className="badge badge-primary badge-lg">LIVE DEMO</span>
+          <span className="mt-3 border border-[var(--line)] bg-[var(--surface)] px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-widest">
+            Live Demo
+          </span>
         )}
       </div>
     )}
 
-    <div className="mt-4 flex justify-between p-4">
-      <div className="p-4">
-        <h3 className="text-lg font-bold">
-          <a href={project.href}>
-            <span aria-hidden="true" className="absolute" />
-            {project.name}
-          </a>
-        </h3>
-        <p className="mt-1 mb-5 text-sm">{project.description}</p>
-        <p className="text-sm font-medium">{project.used}</p>
+    <div className="p-5">
+      <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+        [{String(index + 1).padStart(2, "0")}]
+      </p>
+      <h3 className="mt-2 font-sans text-xl font-bold leading-snug text-[var(--text)]">
+        <a href={project.href} target="_blank" rel="noreferrer">
+          {project.name}
+        </a>
+      </h3>
+      <p className="mt-2 font-mono text-[13px] leading-6 text-[var(--muted)]">
+        {project.description}
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {project.used.split(",").map((tag) => (
+          <span
+            key={tag.trim()}
+            className="border border-[var(--line)] bg-[var(--chip-bg)] px-2 py-0.5 font-mono text-[11px] leading-5 text-[var(--muted)]"
+          >
+            {tag.trim()}
+          </span>
+        ))}
       </div>
+      <a
+        href={project.href}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-5 inline-block font-mono text-sm text-[var(--text)] underline decoration-[var(--line)] underline-offset-4 transition-colors hover:decoration-[var(--text)]"
+      >
+        View project ↗
+      </a>
     </div>
-    <a
-      href={project.href}
-      target="_blank"
-      className="text-sm font-medium absolute right-2 bottom-2 animate-pulse"
-      rel="noreferrer"
-    >
-      Visit Here!
-    </a>
   </div>
 );
 
 // Category Section Component
-const ProjectSection = ({ title, projects }) => (
+const ProjectSection = ({ number, title, projects }) => (
   <div className="mb-16">
-    <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl  mb-8">
-      {title}
-    </h2>
-    <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-2 xl:gap-x-8">
-      {projects.map((project) => (
-        <ProjectCard key={project.id} project={project} />
+    <h3 className="mb-8 font-mono text-sm font-bold uppercase tracking-widest text-[var(--text)]">
+      [{number}] {title}
+    </h3>
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {projects.map((project, i) => (
+        <ProjectCard key={project.id} project={project} index={i} />
       ))}
     </div>
   </div>
 );
 
 export default function Projects() {
-  useEffect(() => {
-    AOS.init({ duration: 2000 });
-  }, []);
-
   return (
-    <div id="projects">
-      <div className="mx-auto max-w-2xl px-6 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:px-8">
-        <p className="mt-2 text-4xl text-center font-bold tracking-tight sm:text-6xl underline">
-          Browse my recent Projects
-        </p>
-
-        <div className="mt-16">
-          {/* AI Automation Projects Section */}
-          <ProjectSection 
-            title="AI Automation Projects" 
-            projects={aiProjects} 
-          />
-
-          {/* Full Stack Projects Section */}
-          <ProjectSection 
-            title=" Full Stack Projects" 
-            projects={fullStackProjects} 
-          />
-
-          {/* WordPress Projects Section */}
-          <ProjectSection 
-            title=" WordPress Projects" 
-            projects={wordpressProjects} 
-          />
-
-          {/* Shopify Projects Section */}
-          <ProjectSection 
-            title="Shopify Projects" 
-            projects={shopifyProjects} 
-          />
-        </div>
-
-        {/* <div className="mt-16 flex justify-center">
-          <button className="btn btn-outline">View More</button>
-        </div> */}
+    <section id="projects" className="pt-20">
+      <div className="flex items-center gap-4">
+        <h2 className="shrink-0 font-mono text-sm font-bold uppercase tracking-widest text-[var(--text)]">
+          Projects
+        </h2>
+        <div className="h-px flex-1 bg-[var(--line)]" />
       </div>
-    </div>
+
+      <div className="mt-12">
+        {/* AI Automation Projects Section */}
+        <ProjectSection
+          number="01"
+          title="AI Automation Projects"
+          projects={aiProjects}
+        />
+
+        {/* Full Stack Projects Section */}
+        <ProjectSection
+          number="02"
+          title="Full Stack Projects"
+          projects={fullStackProjects}
+        />
+
+        {/* WordPress Projects Section */}
+        <ProjectSection
+          number="03"
+          title="WordPress Projects"
+          projects={wordpressProjects}
+        />
+
+        {/* Shopify Projects Section */}
+        <ProjectSection
+          number="04"
+          title="Shopify Projects"
+          projects={shopifyProjects}
+        />
+      </div>
+    </section>
   );
 }

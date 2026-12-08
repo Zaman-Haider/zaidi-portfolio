@@ -1,244 +1,104 @@
-import { useState, useEffect } from "react";
-import { Dialog } from "@headlessui/react";
 import pfp from "./../pfpData";
-import {
-  Bars3Icon,
-  XMarkIcon,
-  SunIcon,
-  MoonIcon,
-} from "@heroicons/react/24/outline";
-import { Link } from "react-scroll";
 import { TypeAnimation } from "react-type-animation";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
-const navigation = [
-  { name: "Skills", id: "skills" },
-  { name: "Projects", id: "projects" },
-  // { name: "Contact Me", id: "contact" },
+const stats = [
+  { value: "5+", label: "Years of Experience" },
+  { value: "19", label: "Projects" },
+  { value: "Available", label: "Work Status", dot: true },
 ];
 
 export default function Hero() {
-  const [theme, setTheme] = useState(
-    localStorage.getItem("theme") ? localStorage.getItem("theme") : "light"
-  );
-  useEffect(() => {
-    localStorage.setItem("theme", theme);
-    const localTheme = localStorage.getItem("theme");
-    document.querySelector("html").setAttribute("data-theme", localTheme);
-  }, [theme]);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const handleToggle = (e) => {
-    e.target.checked ? setTheme("dark") : setTheme("light");
-  };
-  useEffect(() => {
-    AOS.init({ duration: 2000 });
-  }, []);
   return (
-    <div>
-      <header className="fixed bg-base-300 shadow-2xl shadow-neutral inset-x-0 top-0 z-50">
-        <nav
-          className="flex items-center justify-between p-6 lg:px-8"
-          aria-label="Global"
-        >
-          <div className="flex lg:flex-1">
-            <Link
-              className="text-sm font-semibold leading-6 cursor-pointer relative w-fit block after:block after:content-[''] after:absolute after:h-[3px] after:bg-current after:w-full after:scale-x-0 after:hover:scale-x-100 after:transition after:duration-300 after:origin-left"
-              to={"home"}
-              spy={true}
-              smooth={true}
-              offset={50}
-              duration={500}
+    <section id="home" className="pt-4 lg:pt-10">
+      <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:gap-14">
+        <img
+          src={pfp}
+          alt="Zaman Haider"
+          className="h-[250px] w-[250px] shrink-0 rounded-[4px] border border-black/20 object-cover"
+        />
+        <div className="min-w-0">
+          <h1 className="font-sans text-[64px] font-bold leading-[0.95] tracking-tight text-[var(--text)] sm:text-[72px]">
+            Zaman
+            <br />
+            Haider
+          </h1>
+          <p className="mt-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--text)]">
+            <span className="inline-block h-px w-8 bg-[var(--text)]" />
+            Full-Stack Developer
+          </p>
+          <p className="mt-3 font-mono text-sm text-[var(--muted)]">
+            Pakistan · Remote
+          </p>
+          <p className="mt-5 font-mono text-base leading-8 text-[var(--text)]">
+            <TypeAnimation
+              sequence={[
+                "I'm a Web Developer",
+                2000,
+                "I'm a Full Stack Developer",
+                2000,
+                "I'm an AI-Assisted Developer",
+                2000,
+                "I'm an AI Automation Developer",
+                2000,
+                "I'm a WordPress & Shopify Developer",
+                2000,
+              ]}
+              speed={50}
+              repeat={Infinity}
+            />
+          </p>
+          <p className="mt-6 font-mono text-sm leading-7 text-[var(--muted)]">
+            I am a Fullstack developer with expertise in React, Next.js,
+            Angular, Vue.js, node.js, Python, Django, Wordpress, Shopify. I
+            build dynamic, responsive, and user-friendly web applications,
+            focusing on performance and clean code. I also develop
+            AI-assisted, building production software with Claude Code and
+            modern LLM tools, breaking specs into small tasks, reviewing every
+            change, and shipping in tested pull requests. Passionate about
+            creating seamless user experiences and staying updated with modern
+            technologies to deliver high-quality solutions. I also build AI
+            automation systems: live AI receptionists for dental, HVAC and
+            real estate businesses, plus n8n workflow automations.
+          </p>
+          <div className="mt-8 flex items-center gap-6">
+            <a
+              href="mailto:syedzamanhaider8@gmail.com"
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono text-sm text-[var(--text)] underline decoration-[var(--line)] underline-offset-4 transition-colors hover:decoration-[var(--text)]"
             >
-              Me
-            </Link>
-          </div>
-          <div className="flex lg:hidden">
-            <button
-              type="button"
-              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5"
-              onClick={() => setMobileMenuOpen(true)}
+              syedzamanhaider8@gmail.com
+            </a>
+            <a
+              href="https://wa.me/923039943639"
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono text-sm text-[var(--text)] underline decoration-[var(--line)] underline-offset-4 transition-colors hover:decoration-[var(--text)]"
             >
-              <span className="sr-only">Open main menu</span>
-              <Bars3Icon className="h-6 w-6" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="hidden lg:flex lg:gap-x-12">
-            {navigation.map((item) => (
-              <Link
-                to={item.id}
-                spy={true}
-                smooth={true}
-                offset={50}
-                duration={500}
-                className="text-sm font-semibold leading-6 cursor-pointer relative w-fit block after:block after:content-[''] after:absolute after:h-[3px] after:bg-current after:w-full after:scale-x-0 after:hover:scale-x-100 after:transition after:duration-300 after:origin-left"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <label className="swap swap-rotate">
-              <input
-                type="checkbox"
-                className="hidden"
-                onChange={handleToggle}
-                checked={theme === "light" ? false : true}
-              />
-
-              <SunIcon className="swap-off fill-current w-6 h-6" />
-              <MoonIcon className="swap-on fill-current w-6 h-6" />
-            </label>
-          </div>
-        </nav>
-        <Dialog
-          as="div"
-          className="lg:hidden"
-          open={mobileMenuOpen}
-          onClose={setMobileMenuOpen}
-        >
-          <div className="fixed inset-0 z-50" />
-          <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-2/3 overflow-y-auto backdrop-brightness-90 backdrop-blur-2xl bg-transparent px-6 py-6 sm:max-w-sm">
-            <div className="flex items-center justify-between">
-              <div className="-m-1.5 p-1.5">
-                <label className="swap swap-rotate">
-                  <input
-                    type="checkbox"
-                    className="hidden"
-                    onChange={handleToggle}
-                    checked={theme === "light" ? false : true}
-                  />
-                  <SunIcon className="swap-off fill-current w-6 h-6" />
-                  <MoonIcon className="swap-on fill-current w-6 h-6" />
-                </label>
-              </div>
-              <button
-                type="button"
-                className="-m-2.5 rounded-md p-2.5"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span className="sr-only">Close menu</span>
-                <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="mt-6 flow-root">
-              <div className="-my-6 divide-y">
-                <div className="space-y-2 py-6">
-                  {navigation.map((item) => (
-                    <Link
-                      to={item.id}
-                      spy={true}
-                      smooth={true}
-                      offset={50}
-                      duration={500}
-                      className="-mx-3 block rounded-lg px-3 py-2 font-semibold leading-7 btn btn-ghost"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Dialog.Panel>
-        </Dialog>
-      </header>
-      <div className="lg:py-24" id="home">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div
-            className="grid lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1 py-32"
-            data-aos="zoom-in"
-          >
-            <div className="grid justify-center items-center">
-              <img
-                src={pfp}
-                alt="Zaman Haider"
-                className="w-72 rounded-full drop-shadow-2xl"
-              />
-            </div>
-            <div className="grid justify-center items-center mt-3">
-              <div className="text-center">
-                <div className="text-2xl tracking-tight sm:text-3xl">
-                  Hello, It's
-                </div>
-              </div>
-              <div className="text-center">
-                <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-                  Zaman Haider
-                </h1>
-                <p className="mt-6 text-2xl leading-8">
-                  <TypeAnimation
-                    sequence={[
-                      "I'm a Web Developer",
-                      2000,
-                      "I'm a Full Stack Developer",
-                      2000,
-                      "I'm an AI-Assisted Developer",
-                      2000,
-                      "I'm an AI Automation Developer",
-                      2000,
-                      "I'm a WordPress & Shopify Developer",
-                      2000,
-                    ]}
-                    speed={50}
-                    repeat={Infinity}
-                  />
-                </p>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <p>
-                    I am a Fullstack developer with expertise in React, Next.js, Angular,
-                    Vue.js, node.js, Python, Django, Wordpress, Shopify. I build dynamic, responsive, and user-friendly
-                    web applications, focusing on performance and clean code.
-                    I also develop AI-assisted — building production software with Claude Code
-                    and modern LLM tools, breaking specs into small tasks, reviewing every
-                    change, and shipping in tested pull requests.
-                    Passionate about creating seamless user experiences and
-                    staying updated with modern technologies to deliver
-                    high-quality solutions.
-                    I also build AI automation systems — live AI receptionists for dental, HVAC and real estate businesses, plus n8n workflow automations.
-                  </p>
-                </div>
-                <div className="mt-10 flex items-center justify-center gap-x-4">
-                  {/* Email Button */}
-                  <a
-                    href="mailto:syedzamanhaider8@gmail.com"
-                    target="_blank"
-                    className="btn btn-outline btn-square hover:bg-blue-500 hover:text-white transition-all duration-300"
-                    rel="noreferrer"
-                    title="Send Email"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="currentColor"
-                      className="h-8 w-8"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                    </svg>
-                  </a>
-
-                  {/* WhatsApp Button */}
-                  <a
-                    href="https://wa.me/923039943639"
-                    target="_blank"
-                    className="btn btn-outline btn-square hover:bg-green-500 hover:text-white transition-all duration-300"
-                    rel="noreferrer"
-                    title="Message on WhatsApp"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="currentColor"
-                      className="h-8 w-8"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M12 0C5.37 0 0 5.373 0 12c0 2.11.551 4.09 1.592 5.86L0 24l6.293-1.64A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm.003 21.5c-1.768 0-3.497-.465-5.02-1.35l-.36-.212-3.13.817.835-3.05-.234-.38A9.49 9.49 0 0 1 2.5 12c0-5.246 4.254-9.5 9.5-9.5S21.5 6.754 21.5 12s-4.254 9.5-9.497 9.5zM17 14.736c-.256-.128-1.52-.747-1.754-.833-.234-.085-.405-.128-.576.128s-.66.832-.81 1.003c-.149.17-.298.192-.554.064-.256-.128-1.08-.398-2.057-1.27-.76-.677-1.27-1.512-1.42-1.768-.149-.256-.016-.394.112-.521.115-.114.256-.298.384-.447.128-.149.17-.256.256-.426.085-.17.042-.319-.021-.447-.063-.128-.576-1.39-.79-1.902-.208-.5-.42-.427-.576-.435l-.491-.008c-.17 0-.447.063-.68.298s-.895.873-.895 2.13c0 1.256.916 2.47 1.044 2.64.128.17 1.8 2.742 4.366 3.84.611.263 1.088.42 1.46.536.613.195 1.172.167 1.614.101.492-.072 1.52-.622 1.732-1.225.213-.603.213-1.12.149-1.225-.064-.106-.234-.17-.49-.298z" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
+              WhatsApp
+            </a>
           </div>
         </div>
       </div>
-    </div>
+
+      <div className="mt-16 grid grid-cols-3 gap-6 border-y border-[var(--line)] py-8">
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <p className="flex items-center gap-2 font-sans text-[28px] font-bold leading-none text-[var(--text)] sm:text-[32px]">
+              {stat.dot && (
+                <span
+                  className="inline-block h-2.5 w-2.5 rounded-full"
+                  style={{ background: 'var(--green)' }}
+                />
+              )}
+              {stat.value}
+            </p>
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+              {stat.label}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
