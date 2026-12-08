@@ -1,9 +1,10 @@
 import pfp from "./../pfpData";
 import { TypeAnimation } from "react-type-animation";
+import Reveal from "./Reveal";
 
 const stats = [
   { value: "5+", label: "Years of Experience" },
-  { value: "19", label: "Projects" },
+  { value: "18", label: "Projects" },
   { value: "Available", label: "Work Status", dot: true },
 ];
 
@@ -11,12 +12,14 @@ export default function Hero() {
   return (
     <section id="home" className="pt-4 lg:pt-10">
       <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:gap-14">
-        <img
-          src={pfp}
-          alt="Zaman Haider"
-          className="h-[250px] w-[250px] shrink-0 rounded-[4px] border border-black/20 object-cover"
-        />
-        <div className="min-w-0">
+        <Reveal variant="fade">
+          <img
+            src={pfp}
+            alt="Zaman Haider"
+            className="h-[250px] w-[250px] shrink-0 rounded-[4px] border border-black/20 object-cover"
+          />
+        </Reveal>
+        <Reveal variant="up" delay={120} className="min-w-0">
           <h1 className="font-sans text-[64px] font-bold leading-[0.95] tracking-tight text-[var(--text)] sm:text-[72px]">
             Zaman
             <br />
@@ -78,27 +81,29 @@ export default function Hero() {
               WhatsApp
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
 
-      <div className="mt-16 grid grid-cols-3 gap-6 border-y border-[var(--line)] py-8">
-        {stats.map((stat) => (
-          <div key={stat.label}>
-            <p className="flex items-center gap-2 font-sans text-[28px] font-bold leading-none text-[var(--text)] sm:text-[32px]">
-              {stat.dot && (
-                <span
-                  className="inline-block h-2.5 w-2.5 rounded-full"
-                  style={{ background: 'var(--green)' }}
-                />
-              )}
-              {stat.value}
-            </p>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-              {stat.label}
-            </p>
-          </div>
-        ))}
-      </div>
+      <Reveal variant="up" delay={150}>
+        <div className="mt-16 grid grid-cols-3 gap-6 border-y border-[var(--line)] py-8">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <p className="flex items-center gap-2 font-sans text-[28px] font-bold leading-none text-[var(--text)] sm:text-[32px]">
+                {stat.dot && (
+                  <span
+                    className="inline-block h-2.5 w-2.5 rounded-full"
+                    style={{ background: 'var(--green)' }}
+                  />
+                )}
+                {stat.value}
+              </p>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }

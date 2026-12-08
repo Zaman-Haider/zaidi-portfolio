@@ -4,6 +4,7 @@ import { Link } from 'react-scroll'
 import Hero from './components/Hero'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import CustomCursor from './components/CustomCursor'
 
 const navigation = [
   { name: 'Skills', id: 'skills' },
@@ -129,6 +130,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[var(--bg)] text-[var(--text)]">
+      <CustomCursor />
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[230px] border-r border-[var(--line)] bg-[var(--bg)] lg:block">
         <SidebarContent theme={theme} onToggleTheme={toggleTheme} />

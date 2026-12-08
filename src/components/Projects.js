@@ -1,5 +1,4 @@
 import risk from "./../risk.png";
-import orbyte from "./../688e5e2cbd231604762009.jpg";
 import MissionControl from "./../MissionControl .png";
 import bikes from "./../bikes.png";
 import busPlanner from "./../BusPlanner.png";
@@ -10,6 +9,7 @@ import euphoria from "./../euphoria.png"
 import poezabride from "./../poezabride.png"
 import skylights from "./../skylights.png"
 import { desklyDental, desklyHvac, desklyRealEstate, desklyUmbrella, n8nSystem, ndure, fashionNova, kith } from "../assets/projectImages"
+import Reveal from "./Reveal"
 
 const allProjects = [
   {
@@ -81,16 +81,6 @@ const allProjects = [
     href: "https://missioncontrol.co/",
     used: "ReactJS, Next.js, Sanity",
     description: "A branding agency and creative capital partner for high-growth startups",
-    flip: "flip-left",
-    category: "fullstack"
-  },
-   {
-    id: 8,
-    name: "ORBYTE-Design & development Studio ",
-    imageSrc: orbyte ,
-    href: "https://orbyte.studio/",
-    used: "ReactJS, Next.js, Sanity, redux",
-    description: "Global Design & development Studio",
     flip: "flip-left",
     category: "fullstack"
   },
@@ -214,7 +204,7 @@ const shopifyProjects = allProjects.filter(p => p.category === "shopify");
 
 // Reusable component for project cards
 const ProjectCard = ({ project, index }) => (
-  <div className="group relative border border-[var(--line)] bg-[var(--surface)]">
+  <div className="group relative h-full border border-[var(--line)] bg-[var(--surface)]">
     {project.imageSrc ? (
       <div className="relative h-64 overflow-y-scroll scrollbar-hide border-b border-[var(--line)]">
         <img
@@ -276,12 +266,21 @@ const ProjectCard = ({ project, index }) => (
 // Category Section Component
 const ProjectSection = ({ number, title, projects }) => (
   <div className="mb-16">
-    <h3 className="mb-8 font-mono text-sm font-bold uppercase tracking-widest text-[var(--text)]">
-      [{number}] {title}
-    </h3>
+    <Reveal variant="left">
+      <h3 className="mb-8 font-mono text-sm font-bold uppercase tracking-widest text-[var(--text)]">
+        [{number}] {title}
+      </h3>
+    </Reveal>
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
       {projects.map((project, i) => (
-        <ProjectCard key={project.id} project={project} index={i} />
+        <Reveal
+          key={project.id}
+          variant="up"
+          delay={(i % 2) * 90}
+          className="h-full"
+        >
+          <ProjectCard project={project} index={i} />
+        </Reveal>
       ))}
     </div>
   </div>
@@ -290,40 +289,42 @@ const ProjectSection = ({ number, title, projects }) => (
 export default function Projects() {
   return (
     <section id="projects" className="pt-20">
-      <div className="flex items-center gap-4">
-        <h2 className="shrink-0 font-mono text-sm font-bold uppercase tracking-widest text-[var(--text)]">
-          Projects
-        </h2>
-        <div className="h-px flex-1 bg-[var(--line)]" />
-      </div>
+      <Reveal variant="left">
+        <div className="flex items-center gap-4">
+          <h2 className="shrink-0 font-mono text-sm font-bold uppercase tracking-widest text-[var(--text)]">
+            Projects
+          </h2>
+          <div className="h-px flex-1 bg-[var(--line)]" />
+        </div>
+      </Reveal>
 
       <div className="mt-12">
-        {/* AI Automation Projects Section */}
-        <ProjectSection
-          number="01"
-          title="AI Automation Projects"
-          projects={aiProjects}
-        />
-
         {/* Full Stack Projects Section */}
         <ProjectSection
-          number="02"
+          number="01"
           title="Full Stack Projects"
           projects={fullStackProjects}
         />
 
         {/* WordPress Projects Section */}
         <ProjectSection
-          number="03"
+          number="02"
           title="WordPress Projects"
           projects={wordpressProjects}
         />
 
         {/* Shopify Projects Section */}
         <ProjectSection
-          number="04"
+          number="03"
           title="Shopify Projects"
           projects={shopifyProjects}
+        />
+
+        {/* AI Automation Projects Section */}
+        <ProjectSection
+          number="04"
+          title="AI Automation Projects"
+          projects={aiProjects}
         />
       </div>
     </section>

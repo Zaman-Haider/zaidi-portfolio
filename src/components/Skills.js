@@ -1,3 +1,5 @@
+import Reveal from "./Reveal";
+
 const core = [
   { name: "JavaScript", value: 90 },
   { name: "TypeScript", value: 75 },
@@ -65,36 +67,37 @@ const groups = [
 export default function Skills() {
   return (
     <section id="skills" className="pt-20">
-      <div className="flex items-center gap-4">
-        <h2 className="shrink-0 font-mono text-sm font-bold uppercase tracking-widest text-[var(--text)]">
-          Skills
-        </h2>
-        <div className="h-px flex-1 bg-[var(--line)]" />
-      </div>
+      <Reveal variant="left">
+        <div className="flex items-center gap-4">
+          <h2 className="shrink-0 font-mono text-sm font-bold uppercase tracking-widest text-[var(--text)]">
+            Skills
+          </h2>
+          <div className="h-px flex-1 bg-[var(--line)]" />
+        </div>
+      </Reveal>
 
       <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {groups.map((group, i) => (
-          <div
-            key={group.title}
-            className="border border-[var(--line)] bg-[var(--surface)] p-6"
-          >
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-              [{String(i + 1).padStart(2, "0")}]
-            </p>
-            <h3 className="mt-2 font-sans text-xl font-bold text-[var(--text)]">
-              {group.title}
-            </h3>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {group.skills.map((skill) => (
-                <span
-                  key={skill.name}
-                  className="border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 font-mono text-[12px] leading-5 text-[var(--text)]"
-                >
-                  {skill.name}
-                </span>
-              ))}
+          <Reveal key={group.title} variant="up" delay={(i % 2) * 90}>
+            <div className="border border-[var(--line)] bg-[var(--surface)] p-6">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+                [{String(i + 1).padStart(2, "0")}]
+              </p>
+              <h3 className="mt-2 font-sans text-xl font-bold text-[var(--text)]">
+                {group.title}
+              </h3>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill.name}
+                    className="border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 font-mono text-[12px] leading-5 text-[var(--text)]"
+                  >
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
